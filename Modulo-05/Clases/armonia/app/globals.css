@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Tailwind 4: toda la configuración vive aquí, con @theme.
+   No existe ni se necesita tailwind.config.js ni postcss.config.* */
+@theme {
+  --color-noche: #0c0a1d;
+  --color-violeta: #7c3aed;
+  --color-ambar: #f59e0b;
+  --color-marfil: #f5f0ff;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+}
+
+html {
+  background: var(--color-noche);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-noche);
+  color: var(--color-marfil);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
