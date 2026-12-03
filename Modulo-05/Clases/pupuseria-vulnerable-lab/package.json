@@ -1,0 +1,18 @@
+{
+  "name": "pupuseria-vulnerable-lab",
+  "version": "1.0.0",
+  "description": "Tienda en línea con fallas de seguridad sembradas (OWASP Top 10) para practicar · Semana 22",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
