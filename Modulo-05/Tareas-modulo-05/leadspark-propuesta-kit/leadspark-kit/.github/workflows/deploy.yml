@@ -1,0 +1,53 @@
+# CD - LeadSpark | preview por Pull Request y produccion al hacer merge a main
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: deploy-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy a Netlify
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # En produccion se puede exigir aprobacion manual (Settings > Environments > production)
+    environment: ${{ github.event.workflow_run.head_branch == 'main' && 'production' || 'preview' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Deploy preview (rama distinta de main)
+        if: ${{ github.event.workflow_run.head_branch != 'main' }}
+        run: npx netlify-cli deploy --build --alias "pr-${{ github.event.workflow_run.head_sha }}"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+      - name: Deploy produccion (main)
+        if: ${{ github.event.workflow_run.head_branch == 'main' }}
+        run: npx netlify-cli deploy --build --prod
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+      - name: Verificacion post-deploy (health check)
+        if: ${{ github.event.workflow_run.head_branch == 'main' }}
+        run: |
+          sleep 15
+          curl --fail --silent --show-error --retry 3 --retry-delay 5 "${{ secrets.PRODUCTION_URL }}/api/health"
