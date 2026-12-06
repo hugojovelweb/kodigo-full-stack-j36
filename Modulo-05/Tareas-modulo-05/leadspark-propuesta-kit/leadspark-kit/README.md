@@ -65,14 +65,16 @@ gh repo create leadspark-app --private --source=. --push
 ### 1.6 Scripts que el pipeline espera en `package.json`
 ```json
 "scripts": {
-  "lint": "next lint",
+  "lint": "eslint",
   "typecheck": "tsc --noEmit",
   "test": "vitest",
   "build": "next build"
 }
 ```
-Instalar pruebas: `npm i -D vitest`. Si tu versión de `create-next-app` ya no incluye
+Instalar pruebas: `npm i -D @types/node@22 vitest`. Si tu versión de `create-next-app` ya no incluye
 `next lint`, usa el comando `eslint .` en su lugar.
+
+**Next 16:** dejar `next.config.ts` con `const nextConfig: NextConfig = {};` (sin `cacheComponents` ni `partialPrefetching`) e importar con rutas relativas en las pruebas (vitest no resuelve el alias `@/`).
 
 ### 1.7 Secrets del repositorio
 ```bash
