@@ -1,0 +1,36 @@
+
+== M1 · IDOR: Ana pide el pedido 1002 (de Carlos)
+{"id":1002,"usuarioId":2,"productoId":2,"cantidad":4,"total":4,"direccion":"Santa Tecla, La Libertad","factura":"factura-1002.txt"}
+[HTTP 200]
+
+== M2 · Precio manipulado: 100 pupusas a $0.01 c/u
+{"id":1003,"usuarioId":1,"productoId":1,"cantidad":100,"total":1}
+[HTTP 201]
+
+== M3 · Mass assignment: Ana se vuelve admin y lista usuarios
+[{"id":1,"email":"ana@pupuseria.com","password":"Ana2026","nombre":"Ana López","rol":"admin"},{"id":2,"email":"carlos@pupuseria.com","password":"Carlos2026","nombre":"Carlos Méndez","rol":"cliente"},{"id":3,"email":"admin@pupuseria.com","password":"Admin!2026","nombre":"Administración","rol":"admin"}]
+[HTTP 200]
+
+== M4 · Exposición de datos: GET /api/perfil
+{"id":1,"email":"ana@pupuseria.com","password":"Ana2026","nombre":"Ana López","rol":"admin"}
+[HTTP 200]
+
+== M5 · Path traversal: leer ../.env
+PAGOS_API_KEY=sk_live_51PupuseriaProduccion
+DB_PASSWORD=pupusas2026
+
+[HTTP 200]
+
+== M6 · XSS almacenado: publicar reseña con <script>
+<h2>Reseñas</h2><ul><li><b>Carlos:</b> ¡Las mejores de San Salvador!</li><li><b>Hacker:</b> <script>alert('XSS')</script></li></ul>
+
+== BONUS · cantidad negativa (total negativo)
+{"id":1004,"usuarioId":1,"productoId":1,"cantidad":-50,"total":-50}
+[HTTP 201]
+== BONUS · factura sin token ni dueño: factura-1002.txt (de Carlos)
+FACTURA 1002
+Cliente: Carlos Méndez
+4 pupusas de loroco  $4.00
+Total: $4.00
+
+[HTTP 200]
