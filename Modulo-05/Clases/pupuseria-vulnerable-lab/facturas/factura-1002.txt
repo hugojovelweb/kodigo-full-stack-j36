@@ -1,0 +1,4 @@
+FACTURA 1002
+Cliente: Carlos Méndez
+4 pupusas de loroco  $4.00
+Total: $4.00
