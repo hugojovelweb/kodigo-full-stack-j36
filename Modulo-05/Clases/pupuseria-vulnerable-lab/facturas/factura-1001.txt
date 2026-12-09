@@ -1,0 +1,4 @@
+FACTURA 1001
+Cliente: Ana López
+10 pupusas revueltas  $10.00
+Total: $10.00
