@@ -138,3 +138,8 @@ En la salida de `pnpm build` deben aparecer `/rutas/[id]` y `/zonas/[slug]` con 
 | Aviso de `sharp` / scripts de build ignorados | `pnpm approve-builds` (aprueba `sharp`) y `pnpm install`. Solo afecta a la optimización de imágenes en `pnpm start`. |
 
 **Nota técnica sobre el 404:** como el proyecto tiene un `loading.tsx` global (streaming), Next.js ya envió el código HTTP 200 cuando `notFound()` se ejecuta en una ruta no pre-generada. En pantalla se ve la 404 personalizada y la página lleva `<meta name="robots" content="noindex">`, que es lo que pide la guía. Es comportamiento normal del App Router, no un error.
+
+
+## 7. Cambios posteriores
+
+- Footer: sello "© {año} Hugo Jovel Web" con año dinámico y enlace a https://hugojovelweb.tech/ (`src/app/layout.tsx`).
