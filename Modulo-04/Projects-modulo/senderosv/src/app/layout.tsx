@@ -27,8 +27,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">{children}</main>
-        <footer className="border-t border-stone-200 py-6 text-center text-sm text-stone-500">
-          Hecho con Next.js 16 + Supabase - Kodigo Academy 2026 <br /> <strong>Hugo Jovel Web.</strong>
+               <footer className="border-t border-stone-200 py-6 text-center text-sm text-stone-500">
+          Kodigo Full Stack Jr 36 · Next.js 16 · Supabase
+          <br />© {new Date().getFullYear()}{" "}
+          <a
+            href="https://hugojovelweb.tech/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-teal-700"
+          >
+            <strong>Hugo Jovel Web</strong>
+          </a>
+          . Todos los derechos reservados.
         </footer>
       </body>
     </html>
